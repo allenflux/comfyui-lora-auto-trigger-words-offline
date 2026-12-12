@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-lora-auto-trigger-words-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-Lora-Auto-Trigger-Words with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.1.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-lora-auto-trigger-words-offline"
+Upstream = "https://github.com/idrirap/ComfyUI-Lora-Auto-Trigger-Words"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-Lora-Auto-Trigger-Words (Offline)"
+Icon = ""
