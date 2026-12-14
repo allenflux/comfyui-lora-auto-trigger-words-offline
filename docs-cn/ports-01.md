@@ -1,4 +1,4 @@
-# ComfyUI-Lora-Auto-Trigger-Words · 接线图册
+# LoRA Auto Trigger Words · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `FusionText`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["FusionText"]
-    A["text_1 · STRING<br/>text_2 · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FusionText · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `LoraListNames`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["LoraListNames"]
-    A["lora_name · COMBO"] -->|必填| N
-    N -->|输出| Z["lora_name · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoraListNames · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -64,17 +48,7 @@ flowchart LR
 
 工作流标识 `LoraLoaderAdvanced`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["LoraLoaderAdvanced"]
-    A["model · MODEL<br/>lora_name · COMBO<br/>strength_model · FLOAT<br/>strength_clip · FLOAT<br/>另有 2 项"] -->|必填| N
-    B["clip · CLIP<br/>override_lora_name · STRING"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>civitai_tags_list · LIST<br/>meta_tags_list · LIST<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoraLoaderAdvanced · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,17 +72,7 @@ flowchart LR
 
 工作流标识 `LoraLoaderStackedAdvanced`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["LoraLoaderStackedAdvanced"]
-    A["lora_name · COMBO<br/>lora_weight · FLOAT<br/>force_fetch · BOOLEAN<br/>append_loraname_if_empty · BOOLEAN"] -->|必填| N
-    B["lora_stack · LORA_STACK<br/>override_lora_name · STRING"] -->|可选| N
-    N -->|输出| Z["civitai_tags_list · LIST<br/>meta_tags_list · LIST<br/>LORA_STACK<br/>lora_name · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoraLoaderStackedAdvanced · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -129,17 +93,7 @@ flowchart LR
 
 工作流标识 `LoraLoaderStackedVanilla`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["LoraLoaderStackedVanilla"]
-    A["lora_name · COMBO<br/>lora_weight · FLOAT<br/>force_fetch · BOOLEAN<br/>append_loraname_if_empty · BOOLEAN"] -->|必填| N
-    B["lora_stack · LORA_STACK<br/>override_lora_name · STRING"] -->|可选| N
-    N -->|输出| Z["civitai_tags_list · LIST<br/>meta_tags_list · LIST<br/>LORA_STACK<br/>lora_name · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoraLoaderStackedVanilla · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,17 +114,7 @@ flowchart LR
 
 工作流标识 `LoraLoaderVanilla`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["LoraLoaderVanilla"]
-    A["model · MODEL<br/>lora_name · COMBO<br/>strength_model · FLOAT<br/>strength_clip · FLOAT<br/>另有 2 项"] -->|必填| N
-    B["clip · CLIP<br/>override_lora_name · STRING"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>civitai_tags_list · LIST<br/>meta_tags_list · LIST<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoraLoaderVanilla · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -194,17 +138,7 @@ flowchart LR
 
 工作流标识 `LoraTagsOnly`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["LoraTagsOnly"]
-    A["lora_name · COMBO<br/>force_fetch · BOOLEAN<br/>append_loraname_if_empty · BOOLEAN"] -->|必填| N
-    B["override_lora_name · STRING"] -->|可选| N
-    N -->|输出| Z["civitai_tags_list · LIST<br/>meta_tags_list · LIST"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoraTagsOnly · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -221,17 +155,7 @@ flowchart LR
 
 工作流标识 `Randomizer`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["Randomizer"]
-    A["text_1 · STRING<br/>text_2 · STRING<br/>seed · INT"] -->|必填| N
-    B["lora_1 · LORA_STACK<br/>lora_2 · LORA_STACK"] -->|可选| N
-    N -->|输出| Z["text · STRING<br/>lora stack · LORA_STACK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Randomizer · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -249,15 +173,7 @@ flowchart LR
 
 工作流标识 `TagsFormater`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["TagsFormater"]
-    A["tags_list · LIST"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TagsFormater · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -270,17 +186,7 @@ flowchart LR
 
 工作流标识 `TagsSelector`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["TagsSelector"]
-    A["tags_list · LIST<br/>selector · STRING<br/>weight · FLOAT<br/>ensure_comma · BOOLEAN"] -->|必填| N
-    B["prefix · STRING<br/>suffix · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TagsSelector · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

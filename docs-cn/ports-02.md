@@ -1,4 +1,4 @@
-# ComfyUI-Lora-Auto-Trigger-Words · 接线图册
+# LoRA Auto Trigger Words · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)
 
@@ -12,17 +12,7 @@
 
 工作流标识 `TextInputBasic`　·　菜单 `autotrigger`
 
-```mermaid
-flowchart LR
-    N["TextInputBasic"]
-    A["text · STRING"] -->|必填| N
-    B["prefix · STRING<br/>suffix · STRING"] -->|可选| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextInputBasic · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
