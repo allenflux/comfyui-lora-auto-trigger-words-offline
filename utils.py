@@ -27,14 +27,18 @@ def save_dict_to_json(data_dict, file_path):
 def get_model_version_info(hash_value):
     api_url = f"https://civitai.com/api/v1/model-versions/by-hash/{hash_value}"
     try:
-        response = requests.get(api_url)
+        from ._safe_net import bounded_download_bytes
+        _st, _h, _raw = bounded_download_bytes(
+            api_url, connect_timeout=5, read_timeout=15, total_timeout=20,
+            max_bytes=8 * 1024 * 1024, allow_redirects=True, validate_ssrf=True,
+            raise_for_status=False, return_response_meta=True,
+        )
     except Exception as e:
         print(f"[Lora-Auto-Trigger] {e}")
         return None
-    if response.status_code == 200:
-        return response.json()
-    else:
-        return None
+    if _st == 200:
+        return json.loads(_raw.decode("utf-8"))
+    return None
     
 def calculate_sha256(file_path):
     sha256_hash = hashlib.sha256()
